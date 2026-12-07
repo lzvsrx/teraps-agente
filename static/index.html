@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121618">
+  <title>Teraps — Assistente pessoal</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+  <script defer src="/static/desk.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="brand">
+        <span class="mark" aria-hidden="true">T</span>
+        <div><strong>Teraps</strong><small>Assistente pessoal</small></div>
+      </header>
+      <nav aria-label="Áreas">
+        <button type="button" data-tab="chat" aria-pressed="true"><span aria-hidden="true">◇</span> Conversa</button>
+        <button type="button" data-tab="note" aria-pressed="false"><span aria-hidden="true">▤</span> Anotações</button>
+        <button type="button" data-tab="reminder" aria-pressed="false"><span aria-hidden="true">◷</span> Lembretes</button>
+        <button type="button" data-tab="memory" aria-pressed="false"><span aria-hidden="true">✧</span> Memória</button>
+        <button type="button" data-tab="desk" aria-pressed="false"><span aria-hidden="true">⌘</span> Espaço de trabalho</button>
+      </nav>
+      <div class="system"><i></i><span id="connection">Conectando…</span></div>
+    </aside>
+    <main>
+      <header class="top"><h1 id="title">Conversa</h1><div class="top-actions"><button type="button" id="stop-voice" hidden>Parar voz</button><button type="button" id="voice" aria-pressed="false">Voz automática</button></div></header>
+      <div id="chat" class="chat">
+        <div id="log" class="log" role="log" aria-label="Histórico da conversa">
+          <section id="welcome" class="welcome">
+            <div class="orb" aria-hidden="true"><span></span></div>
+            <h2>Olá, eu sou o Teraps.</h2>
+            <p>Como posso ajudar você hoje?</p>
+            <div class="suggestions">
+              <button type="button" data-prompt="Pesquise sobre ">Pesquisar na internet</button>
+              <button type="button" data-prompt="Me lembre em ">Criar um lembrete</button>
+              <button type="button" data-prompt="Status do sistema" data-send>Ver meu sistema</button>
+            </div>
+          </section>
+        </div>
+        <div class="composer">
+          <p id="status" role="status"></p>
+          <form id="form">
+            <label class="visually-hidden" for="input">Mensagem</label>
+            <textarea id="input" rows="2" maxlength="2500" placeholder="Escreva uma mensagem…"></textarea>
+            <div class="controls">
+              <div><button type="button" id="web" aria-pressed="false">◎ Buscar na web</button><button type="button" id="read-pages" aria-pressed="false">Ler páginas</button></div>
+              <div>
+                <button type="button" id="microphone" aria-pressed="false">Microfone</button>
+                <button type="submit" id="send">Enviar <span aria-hidden="true">↑</span></button>
+              </div>
+            </div>
+          </form>
+          <p class="hint">Enter envia · Shift + Enter quebra a linha</p>
+        </div>
+      </div>
+      <section id="collection" class="collection" hidden>
+        <button type="button" id="create"></button>
+        <div id="items"></div>
+      </section>
+      <section id="desk" class="collection" hidden>
+        <nav id="desk-nav" aria-label="Ferramentas"></nav>
+        <p id="desk-status" role="status"></p>
+        <div id="desk-panel"></div>
+      </section>
+      <dialog id="item-editor">
+        <div id="item-form"></div>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>
